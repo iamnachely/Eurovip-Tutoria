@@ -160,7 +160,7 @@ footer { background: #00143A; padding: 44px 0; text-align: left; } footer .fl { 
   <div class="cab"><div class="kick">Lo primero</div><h2>Enlaces para abrir ya</h2><p>Un clic y listo. Ábrelos antes de empezar y déjalos en pestañas.</p></div>
   <div class="grid g2">
     <a class="card enlace" href="https://iamnachely.github.io/Presentacion-Eurovip/" target="_blank" rel="noopener"><span class="ic">🎬</span><div><b>Video de presentación</b><small>iamnachely.github.io/Presentacion-Eurovip</small></div><span class="ir">Abrir →</span></a>
-    <a class="card enlace" href="https://staging.eurovip.com.do/" target="_blank" rel="noopener"><span class="ic">🌐</span><div><b>Web de pruebas (staging)</b><small>staging.eurovip.com.do</small></div><span class="ir">Abrir →</span></a>
+    <a class="card enlace" href="https://eurovip.com.do/" target="_blank" rel="noopener"><span class="ic">🌐</span><div><b>Web de Eurovip</b><small>eurovip.com.do</small></div><span class="ir">Abrir →</span></a>
     <a class="card enlace" href="https://bktitan.eurovip.com.do/Home/Index" target="_blank" rel="noopener"><span class="ic">🗂️</span><div><b>BackOffice Eurovip</b><small>bktitan.eurovip.com.do</small></div><span class="ir">Abrir →</span></a>
   </div>
   <div class="nota">💡 Plan B: guarda una copia del video en la laptop por si falla el internet, y ten un punto de acceso móvil de respaldo.</div>
@@ -264,7 +264,7 @@ const ETQ = { demo: 'Demo', eur: 'Equipo Eurovip', red: 'Red de venta', ext: 'Ex
 $('#creds').innerHTML = CRED.map((c, i) => `<div class="card cred"><span class="rol ${c[0]}">${ETQ[c[0]]}</span><h3>${esc(c[1])}</h3><p class="para">${esc(c[2])}</p>
   <div class="campo"><small>USUARIO</small><code>${esc(c[3])}</code><button class="btn suave" data-copiar="${esc(c[3])}">Copiar</button></div>
   <div class="campo"><small>CLAVE</small><code id="p${i}" data-v="0">••••••••••••</code><button class="btn suave" data-ver="${i}">Ver</button><button class="btn" data-copiar="${esc(c[4])}">Copiar</button></div>
-  <a class="btn grande naranja" style="text-align:center;text-decoration:none" href="https://staging.eurovip.com.do/" target="_blank" rel="noopener">Entrar a la web</a></div>`).join('');
+  <a class="btn grande naranja" style="text-align:center;text-decoration:none" href="https://eurovip.com.do/" target="_blank" rel="noopener">Entrar a la web</a></div>`).join('');
 document.addEventListener('click', e => { const b = e.target.closest('[data-ver]'); if (!b) return; const i = +b.dataset.ver, el = $('#p' + i), v = el.dataset.v === '1'; el.textContent = v ? '••••••••••••' : CRED[i][4]; el.dataset.v = v ? '0' : '1'; b.textContent = v ? 'Ver' : 'Ocultar'; });
 
 /* ---- roles ---- */
@@ -388,7 +388,7 @@ $('#limpiaMin').onclick = () => { if (confirm('¿Borrar toda la minuta?')) { gua
 document.querySelectorAll('main > section').forEach((s, k) => { const w = document.createElement('div'); w.className = 'wrap-s'; while (s.firstChild) w.appendChild(s.firstChild); s.appendChild(w); const cab = w.querySelector('.cab'); if (cab) cab.insertAdjacentHTML('afterbegin', '<span class="num">' + String(k + 1).padStart(2, '0') + '</span>'); });
 (function () { const h = document.querySelector('.hero .sub'), obj = new Date(2026, 10, 23, 9, 0), hoy = new Date(), dias = Math.ceil((new Date(obj.getFullYear(), obj.getMonth(), obj.getDate()) - new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate())) / 864e5);
   const txt = dias > 1 ? 'Faltan ' + dias + ' días' : dias === 1 ? 'Es mañana' : dias === 0 ? '¡Es hoy! 9:00 a.m.' : 'Sesión realizada';
-  h.insertAdjacentHTML('afterend', '<div class="cuenta"><i></i>' + txt + ' · Lunes 23 de noviembre</div><div class="cta"><a class="p" href="#credenciales">🔑 Ver credenciales</a><a class="s" href="https://iamnachely.github.io/Presentacion-Eurovip/" target="_blank" rel="noopener">🎬 Abrir el video</a><a class="s" href="https://staging.eurovip.com.do/" target="_blank" rel="noopener">🌐 Web de pruebas</a></div>'); })();
+  h.insertAdjacentHTML('afterend', '<div class="cuenta"><i></i>' + txt + ' · Lunes 23 de noviembre</div><div class="cta"><a class="p" href="#credenciales">🔑 Ver credenciales</a><a class="s" href="https://iamnachely.github.io/Presentacion-Eurovip/" target="_blank" rel="noopener">🎬 Abrir el video</a><a class="s" href="https://eurovip.com.do/" target="_blank" rel="noopener">🌐 Web de pruebas</a></div>'); })();
 const nav = document.querySelector('.nav'), barra2 = $('#barra2'), arriba = $('#arriba');
 function alScroll() { const y = scrollY, max = document.documentElement.scrollHeight - innerHeight; nav.classList.toggle('sc', y > 40); barra2.style.width = (max > 0 ? y / max * 100 : 0) + '%'; arriba.classList.toggle('v', y > 700); }
 addEventListener('scroll', alScroll, { passive: true }); alScroll();
